@@ -1,0 +1,9 @@
+## 滑动窗口
+
+import sys
+if __name__ == '__main__':
+    str_1= list(input().split())
+    print(len(str_1))
+    for i in range(len(str_1)):
+        print(str_1[i]+' ')
+    print(str_1)
