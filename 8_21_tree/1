@@ -1,0 +1,68 @@
+import sys
+from collections import deque
+class TreeNode:
+    def __init__(self, val , pos, left, right):
+        self.val = val
+        self.pos = pos
+        self.left = left
+        self.right = right
+    
+def create_tree(nums:list[int]):
+    queue = deque() ## 用队列来实现构造
+    if len(nums) == 0:
+        return None
+    root = TreeNode(nums[0], 0, None, None)
+    queue.append(root)
+    while len(queue) != 0:
+        cur = queue.popleft() # 注意这里pop出来就是TreeNode类型
+        left_pos = cur.pos * 2 + 1
+        right_pos = cur.pos * 2 + 2
+        left_Node = None
+        right_Node = None
+        if left_pos < len(nums):
+            left_Node = TreeNode(nums[left_pos], left_pos, None, None)
+        if right_pos < len(nums):
+            right_Node = TreeNode(nums[right_pos], right_pos, None, None)
+        cur.left = left_Node
+        cur.right = right_Node
+        if left_Node != None:
+            queue.append(left_Node)
+        if right_Node != None:
+            queue.append(right_Node)
+    return root
+
+def dps_Tree(root:TreeNode):
+    ## 使用dps的方式来遍历树, 这次以左中右的方式来进行遍历
+    re = []
+    stack = [] ## 使用栈的方式来做
+    if root == None:
+        return None 
+    cur = root
+    ## 使用cur来进行遍历
+    ## 对于这个的遍历，是有两个停止条件的，一个是负责弹出栈，一个是负责一直往左节点进行探索
+    while len(stack) !=0 of cur:
+        while cur:
+            stack.append(cur)
+            cur = cur.left
+        cur = stack.pop()
+        re.append(cur.val)
+        cur = cur.right
+
+    return re
+    
+
+    
+
+if __name__ == '__main__':
+    nums = list(map(int, input().split()))
+    l = ' '.join(map(str, nums))
+    root = create_tree(nums)
+    print(root)
+    re = dps_Tree(root) 
+    print(re)
+
+    print(l)
+
+
+
+

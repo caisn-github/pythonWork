@@ -1,0 +1,15 @@
+import sys
+from collections import defaultdict ## 用来构建图
+
+## 那么之后，怎么访问图呢？假设问从城市1到城市N的最小总运费
+
+
+if __name__ == '__main__':
+    n = int(input())
+    graph = defaultdict(list)
+    for _ in range(n):
+        es = input().split()
+        graph[es[0]] = (es[1],es[2])
+    ## 这样就构建完毕了
+
+
